@@ -1,0 +1,14 @@
+# ADB downloads & temporary binaries
+pt.zip
+platform-tools/
+adb.exe
+AdbWinApi.dll
+AdbWinUsbApi.dll
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Logs
+*.log
