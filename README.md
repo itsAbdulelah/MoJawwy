@@ -12,6 +12,11 @@
 
 <br/>
 
+> **الوصف المختصر للمشروع:**  
+> أداة محمولة خفيفة تعمل بنقرة زر واحدة (أو عبر برومبت ذكاء اصطناعي جاهز) لتحويل رسيفر جوّي تي في 2.0 إلى جهاز أندرويد خام وفائق السرعة، مع تحييد خدمات الرقابة Irdeto وخدمات TR-069 بأمان تام، والإقلاع المباشر على لانشر UrTV.
+
+<br/>
+
 **[🇸🇦 النسخة العربية](#-النسخة-العربية)** • **[🇬🇧 English Documentation](#-english-documentation)**
 
 ---
@@ -21,8 +26,16 @@
 <a name="-النسخة-العربية"></a>
 # 🇸🇦 النسخة العربية
 
-## 📖 نظرة عامة
+## 📖 وصف المشروع
 أداة **MoJawway** صُممت خصيصاً لأجهزة **Jawwy TV 2.0 (Android TV 12)** التابعة لشركة الاتصالات السعودية (STC). تهدف الأداة إلى تحويل الرسيفر المقيد بخدمات وواجهات المشغل الافتراضية إلى جهاز أندرويد تلفزيوني خام، سريع ونظيف تماماً، مع التخلص من خدمات المراقبة والتحديثات الإجبارية واستهلاك الموارد الزائد، **مع ضمان عدم الوقوع في مشاكل إعادة التشغيل المتكرر (Watchdog Reboot / Bootloop)**.
+
+---
+
+## 🌟 اللانشر المستحسن: UrTV Home
+نوصي بشدة بتثبيت لانشر **[UrTV](https://github.com/tshi-dev/UrTV)** كاللانشر الأساسي للرسيفر:
+- 🔗 **رابط المستودع والتحميل:** [https://github.com/tshi-dev/UrTV](https://github.com/tshi-dev/UrTV)
+-  المميزات: واجهة عربية أنيقة وعصرية، خفيف وسريع جداً على شاشات الأندرويد، يدعم مواقيت الصلاة والطقس وخالٍ تماماً من الإعلانات.
+- *(خيارات بديلة ممتازة: [Projectivy Launcher](https://github.com/spocky/mimir-launcher) أو [FLauncher](https://gitlab.com/etiennep/flauncher)).*
 
 ---
 
@@ -30,7 +43,7 @@
 
 | الميزة | قبل التعديل (الوضع الافتراضي) | بعد تشغيل MoJawway 🚀 |
 | :--- | :--- | :--- |
-| **واجهة الإقلاع** | إجبارية على واجهة جوّي والإعلانات | إقلاع فوري مباشر على أي لانشر تختاره |
+| **واجهة الإقلاع** | إجبارية على واجهة جوّي والإعلانات | إقلاع فوري مباشر على لانشر UrTV |
 | **سرعة واستجابة النظام** | بطء وثقل وتقطيع في التنقل | سلاسة تامة وسرعة استجابة مضاعفة (60fps) |
 | **خدمات المراقبة والتشخيص** | تعمل بالخلفية وترسل بيانات الاستخدام | معطلة بالكامل (TR-069 & Telemetry Disabled) |
 | **التحديثات الهوائية** | تحديثات إجبارية قد تغلق الثغرات | إيقاف التحديثات القسرية عن بُعد |
@@ -39,12 +52,12 @@
 
 ---
 
-## 🧭 مخطط عمل الأداة (Workflow)
+## 🧭 مخطط سير العمل (Workflow)
 
 ```mermaid
 flowchart LR
-    A["تثبيت لانشر بديل\n(URTV Home / Projectivy)"] --> B["تفعيل USB Debugging\nعبر Activity Launcher"]
-    B --> C["تشغيل أداة MoJawway\nوفحص الاتصال بالـ IP"]
+    A["تثبيت لانشر UrTV\n(اللانشر المستحسن)"] --> B["تفعيل USB Debugging\nعبر Activity Launcher"]
+    B --> C["تشغيل أداة MoJawway\n(أو أمر الذكاء الاصطناعي)"]
     C --> D["تحييد Irdeto AppWatch\nعبر صلاحيات AppOps"]
     D --> E["تعطيل خدمات جوي\nوالمراقبة و TR-069"]
     E --> F["تسريع الأنيميشن (0.5x)\nوإعادة تشغيل الجهاز"]
@@ -55,7 +68,7 @@ flowchart LR
 
 ## ⚠️ تنبيه أمني حاسم قبل البدء
 > [!IMPORTANT]
-> **يجب تثبيت لانشر بديل على الرسيفر قبل تنفيذ التعديل!**
+> **يجب تثبيت لانشر بديل (مثل UrTV) على الرسيفر قبل تنفيذ التعديل!**
 > إذا تم تعطيل واجهة جوي الرسمية بدون وجود لانشر بديل مثبت في النظام، سيعلق الجهاز على شاشة سوداء لعدم وجود واجهة للإقلاع.
 
 ---
@@ -81,7 +94,36 @@ flowchart LR
 
 ---
 
-## 🖥️ طريقة استخدام أداة MoJawway (بنقرة زر)
+## 🤖 خيار التنفيذ عبر الذكاء الاصطناعي (AI Prompt Automation)
+إذا كنت تستخدم أحد مساعدي الذكاء الاصطناعي المتصلين بالنظام أو الطرفية (مثل **Antigravity**، **Cursor**، **Claude Code**، أو أي أداة طرفية ذكية)، يمكنك نسخ هذا البرومبت الجاهز وسيقوم الذكاء الاصطناعي بتنفيذ التعديل بالكامل دون أي تدخل منك:
+
+```text
+لدي جهاز Android TV (Jawwy TV 2.0) على نفس الشبكة المحلية بعنوان IP: [ضع_الـIP_هنا].
+أريدك أن تنفذ تعديل MoJawway بالكامل عبر ADB آلياً:
+1. تأكد من توفر ADB على جهازي، وإذا لم يكن موجوداً قم بتنزيل أدوات platform-tools واستخدامها مؤقتاً.
+2. اتصل بالجهاز عبر المنفذ 5555.
+3. قم بتعطيل لانشر جوي والخدمات التابعة له:
+   - com.intigral.jawwytv.launcher
+   - net.intigral.jawwytv.launcher
+   - com.intigral.jawwytv
+   - net.intigral.jawwytv
+   - com.intigral.padi
+4. عطل خدمات المراقبة والتحديثات الإجبارية:
+   - com.sdt.android.tr069
+   - com.sdt.diagnose
+   - com.sdt.logtools
+   - com.sdt.intigral.deviceauthentication
+   - com.sdt.remotecontrolota
+   - com.sdt.rcuotaActivity
+   - android.autoinstalls.config.AMLIntigralSTBAndroid.device
+5. حيّد خدمة com.irdeto.appwatch بحظرها من الخلفية عبر appops (RUN_IN_BACKGROUND و RUN_ANY_IN_BACKGROUND إلى ignore) دون تعطيلها أو حذفها لتجنب الانهيار (Watchdog Reboot).
+6. سرّع حركة النوافذ (window_animation_scale، transition_animation_scale، animator_duration_scale إلى 0.5).
+7. أعد تشغيل الجهاز فور الانتهاء.
+```
+
+---
+
+## 🖥️ طريقة استخدام أداة MoJawway بالواجهة الرسومية
 
 1. حمّل ملف **`mo_jawway.bat`** من المستودع وضعه داخل مجلد على كمبيوترك.
 2. اضغط مرتين (Double Click) على الملف لتشغيله.
@@ -91,7 +133,7 @@ flowchart LR
    - اضغط زر **[ فحص الاتصال ]** (تأكد من شاشة التلفزيون واضغط **السماح دائماً Always Allow** عند ظهور المطالبة).
    - بعد أن تظهر حالة الاتصال باللون الأخضر `[ متصل وجاهز ]`، اضغط الزر الأخضر الرئيسي:  
      👉 **[ تطبيق التعديل الكامل وتسريع الجهاز (Debloat) ]**
-5. ستنفذ الأداة كافة الأوامر تلقائياً ويُعاد تشغيل الرسيفر ليفتح فوراً على واجهتك الجديدة!
+5. ستنفذ الأداة كافة الأوامر تلقائياً ويُعاد تشغيل الرسيفر ليفتح فوراً على لانشر UrTV الجديد!
 
 ---
 
@@ -156,8 +198,16 @@ adb reboot
 <a name="-english-documentation"></a>
 # 🇬🇧 English Documentation
 
-## 📖 Overview
+## 📖 Project Description
 **MoJawway** is a modern debloat and optimization toolkit crafted specifically for the **Jawwy TV 2.0 (STC TV Box)** powered by **Android TV 12**. It transforms the operator-restricted TV box into an agile, clean stock Android TV environment with zero bloatware, blocked remote tracking (TR-069), and guaranteed stability against kernel watchdog reboots.
+
+---
+
+## 🌟 Recommended Launcher: UrTV Home
+We strongly recommend using **[UrTV](https://github.com/tshi-dev/UrTV)** as the primary launcher for your TV box:
+- 🔗 **GitHub Repository & Releases:** [https://github.com/tshi-dev/UrTV](https://github.com/tshi-dev/UrTV)
+- Features: Elegant Arabic UI support, prayer times, weather display, super lightweight, open source, and completely ad-free.
+- *(Alternative solid choices: [Projectivy Launcher](https://github.com/spocky/mimir-launcher) or [FLauncher](https://gitlab.com/etiennep/flauncher)).*
 
 ---
 
@@ -165,7 +215,7 @@ adb reboot
 
 | Feature | Stock Firmware | With MoJawway 🚀 |
 | :--- | :--- | :--- |
-| **Boot Experience** | Locked to heavy Jawwy UI & ads | Direct instant boot to your chosen launcher |
+| **Boot Experience** | Locked to heavy Jawwy UI & ads | Direct instant boot to UrTV launcher |
 | **System Responsiveness** | Noticeable lag, heavy UI animations | Ultra-smooth 60fps responsive navigation |
 | **Diagnostics & Telemetry** | Active in background, collecting logs | Fully disabled (TR-069 & Telemetry) |
 | **Forced OTA Updates** | Automatic background updates | Suppressed & disabled |
@@ -176,8 +226,8 @@ adb reboot
 
 ## ⚠️ Critical Safety Warning
 > [!IMPORTANT]
-> **Always install an alternative launcher BEFORE applying the modifications!**
-> Disabling the stock launcher without an existing third-party launcher (e.g., URTV Home, Projectivy Launcher) will cause the system to boot into a blank black screen.
+> **Always install an alternative launcher (such as UrTV) BEFORE applying the modifications!**
+> Disabling the stock launcher without an existing third-party launcher will cause the system to boot into a blank black screen.
 
 ---
 
@@ -200,6 +250,35 @@ On **Jawwy TV 2.0**, Developer Options are hidden inside the carrier image and c
 
 ---
 
+## 🤖 AI Assistant Automation Option (AI Prompt)
+If you are using an AI coding/terminal assistant (such as **Antigravity**, **Cursor**, or **Claude Code**), you can simply copy and paste this ready prompt:
+
+```text
+I have an Android TV box (Jawwy TV 2.0) on my local network at IP: [INSERT_IP_HERE].
+Please execute the MoJawway debloating and optimization process via ADB automatically:
+1. Verify if ADB is installed locally; if not, download platform-tools temporarily and use them.
+2. Connect to the TV box at port 5555.
+3. Disable Jawwy launcher and player packages:
+   - com.intigral.jawwytv.launcher
+   - net.intigral.jawwytv.launcher
+   - com.intigral.jawwytv
+   - net.intigral.jawwytv
+   - com.intigral.padi
+4. Disable telemetry, remote diagnostics, and OTA updates:
+   - com.sdt.android.tr069
+   - com.sdt.diagnose
+   - com.sdt.logtools
+   - com.sdt.intigral.deviceauthentication
+   - com.sdt.remotecontrolota
+   - com.sdt.rcuotaActivity
+   - android.autoinstalls.config.AMLIntigralSTBAndroid.device
+5. Neutralize com.irdeto.appwatch by ignoring background execution via appops (set RUN_IN_BACKGROUND and RUN_ANY_IN_BACKGROUND to ignore) without disabling/uninstalling it to prevent watchdog reboots.
+6. Speed up UI animations (set window_animation_scale, transition_animation_scale, animator_duration_scale to 0.5).
+7. Reboot the device upon completion.
+```
+
+---
+
 ## 🖥️ Running the MoJawway GUI Tool
 
 1. Download **`mo_jawway.bat`** from this repository.
@@ -210,7 +289,7 @@ On **Jawwy TV 2.0**, Developer Options are hidden inside the carrier image and c
    - Click **[ Check Connection ]** (Check your TV screen and select **Always Allow** on the authorization prompt).
    - Once connection indicates `[ Connected ]`, click:  
      👉 **[ Full Debloat & Optimization (Recommended) ]**
-5. All tweaks will apply in seconds and the device will reboot into your clean, fast custom setup!
+5. All tweaks will apply in seconds and the device will reboot into your clean, fast UrTV setup!
 
 ---
 
